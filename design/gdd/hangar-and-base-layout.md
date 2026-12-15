@@ -35,7 +35,7 @@ dışarı bakınca pistte seni bekleyen uçağın beacon'ı yanıp sönüyor.
 | Hangar kapısı | z = 0 duvarında, x ∈ [−8, 8], yükseklik 7 m | Her zaman açık, kapı kanatları x = ±8…±12'de katlanmış durur |
 | Apron (beton) | x ∈ [−60, 100], z ∈ [−50, 0] | Renk #8A8C86, düz |
 | Pist | merkez çizgisi z = −70, x ∈ [−100, 1100], genişlik 30 m (z ∈ [−85, −55]) | Renk #4A4C4E, beyaz orta şerit 1 m × 20 m, 30 m arayla; eşik çizgileri x = −95 |
-| Kalkış yönü | +X (doğu, bearing 090°) | |
+| Kalkış yönü | +X (doğu, bearing 090°) | İniş iki yönden de olur (09 / 27), bkz. `landing-system.md` |
 | Düzleştirilmiş arazi | x ∈ [−300, 1300], z ∈ [−300, 150], y = 0 | Dışına doğru 200 m içinde araziye yumuşak geçiş (smoothstep) |
 | Yürüme sınırı | x ∈ [−70, 110], z ∈ [−90, 32] | Görünmez duvar (StaticBody3D, 4 kutu) |
 | Üs referans noktası | (500, 0, −70) | Pist ortası; laptop ve MFD mesafe/yönleri buna göre verir |
@@ -102,7 +102,8 @@ park yerine geri konur (ayrıntı: `game-flow.md`).
 - `terrain.gd`: üs dikdörtgenini düzleştirmeli ve `get_height(x, z)` sağlamalı (uçuş, görev ve çarpışma bunu kullanır).
 - `on-foot-controller.md`: yürüme sınırları, spawn noktası buradan gelir.
 - `game-flow.md`: uçakların hangi noktaya konacağına karar verir.
-- `mission-system.md`: üs referans noktası ve dönüş bölgesi buradaki koordinatı kullanır.
+- `mission-system.md`: üs referans noktası buradaki koordinatı kullanır.
+- `landing-system.md`: pist dikdörtgeni; PAPI, aim point işaretleri, 09/27 rakamları ve pist kenar ışıkları o dokümanda tanımlı ve bu bölgeye yerleştirilir.
 - `laptop-terminal.md`: laptopun konumu ve etkileşim objesi buradan gelir.
 
 ## Tuning Knobs

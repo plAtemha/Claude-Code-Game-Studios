@@ -35,7 +35,7 @@ bitince yine COMPLETED kalır).
 
 Aktif görevin uçuşunda iki faz vardır:
 - **OUTBOUND:** hedef = görev hedefi. MFD ve HUD hedefi gösterir.
-- **RETURN:** hedef silindirine girildi; görev COMPLETED olarak **hemen** kaydedildi. Hedef = üs referans noktası (500, 0, −70). Dönüş ayrıntısı `game-flow.md`.
+- **RETURN:** hedef silindirine girildi; görev COMPLETED olarak **hemen** kaydedildi. Hedef = pistin aktif yönünün aim point'i (09: (0, 0, −70), 27: (1000, 0, −70)). Oyuncu piste gerçekten iner (`landing-system.md`); pistte durunca hangara geçilir (`game-flow.md`).
 
 ### Görevler
 
@@ -90,7 +90,7 @@ if in_radius and in_band and speed_ok: complete()
 ### Başarısızlık
 
 - **Çarpma** (`aircraft-flight-model.md`): faz OUTBOUND ise görev AVAILABLE'a döner (kaybedilen bir şey yok). Faz RETURN ise görev zaten COMPLETED'dır, öyle kalır.
-- **İptal** (uçuşta R tuşu 2.0 s basılı): faz OUTBOUND ise görev AVAILABLE'a döner, `GÖREV-SİS` iptal mesajı kuyruğa alınır; faz RETURN ise iptal, üsse dönüş ile aynıdır.
+- **İptal** (uçuşta R tuşu 2.0 s basılı): faz OUTBOUND ise görev AVAILABLE'a döner, `GÖREV-SİS` iptal mesajı kuyruğa alınır; faz RETURN ise iniş atlanır, görev COMPLETED kalır.
 
 ### Kayıt
 
@@ -182,6 +182,7 @@ mouse_sens = 0.0022
 
 ## Dependencies
 
+- `landing-system.md`: RETURN fazının sonu (iniş tamam).
 - `aircraft-flight-model.md`: uçak konumu, hızı, çarpma olayı; görev → uçak eşlemesi (`aircraft` id).
 - `laptop-terminal.md`: görevleri listeler, kabul eder (bu sistem kabulü işler).
 - `game-flow.md`: kabul → uçak pistte; tamamlanma → RETURN; dönüş geçişi → mesaj teslimi.

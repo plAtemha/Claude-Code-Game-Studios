@@ -38,6 +38,7 @@ de 8 bölümle yazıldı.
 | 4 | Laptop terminali (mesaj + görev ekranı) | UI | MVP | In Design | design/gdd/laptop-terminal.md | 5, 7, Pixel pipeline |
 | 5 | Görev sistemi (+ kayıt) | Gameplay | MVP | In Design | design/gdd/mission-system.md | 6, 2, Arazi |
 | 6 | Uçaklar ve uçuş modeli | Gameplay | MVP | In Design (mevcut `plane.gd` parametrelenir) | design/gdd/aircraft-flight-model.md | Arazi |
+| 6b | Piste iniş | Gameplay | MVP | In Design | design/gdd/landing-system.md | 6, 2 |
 | 7 | Laptop mesajları (hikâye) | Narrative | MVP | In Design | design/narrative/laptop-messages.md | 5 |
 | 8 | Piksel pipeline (480×270 → 4×) | Core | MVP | Implemented (uc3d `main.gd`) | — (brief) | — |
 | 9 | Arazi, bulut katı | Core | MVP | Implemented (uc3d `terrain.gd`); görev bölgeleri için ek gereksinim `mission-system.md`'de | — | — |
@@ -53,7 +54,7 @@ de 8 bölümle yazıldı.
 - Piksel pipeline, Arazi, Hangar ve üs yerleşimi
 
 ### Core Layer
-- Uçaklar ve uçuş modeli, Yürüme ve etkileşim
+- Uçaklar ve uçuş modeli, Piste iniş, Yürüme ve etkileşim
 
 ### Feature Layer
 - Görev sistemi, Oyun akışı
@@ -71,7 +72,7 @@ de 8 bölümle yazıldı.
 1. Hangar sahnesi: `hangar-and-base-layout.md` + `on-foot-controller.md` + `game-flow.md` (HANGAR_WALK, LAPTOP girişi).
 2. Laptop ekranı: `laptop-terminal.md` + `laptop-messages.md` + `mission-system.md` (kabul kısmı).
 3. Piste yürüme ve binme: `game-flow.md` (BOARDING, EXITING) + `aircraft-flight-model.md` (biniş noktaları, park yerleri).
-4. Görev dönüşü: `mission-system.md` (tamamlanma, kayıt) + `game-flow.md` (RETURNING).
+4. Görev dönüşü: `mission-system.md` (tamamlanma, kayıt) + `landing-system.md` (piste gerçek iniş) + `game-flow.md` (RETURNING).
 5. Üç uçağın değerleri `data/aircraft.json`'a taşınır, `plane.gd` formüllere göre ayarlanır.
 
 ---
@@ -96,6 +97,7 @@ de 8 bölümle yazıldı.
 | laptop-terminal | ✓ | — | — |
 | mission-system | ✓ | — | — |
 | aircraft-flight-model | ✓ | — | — |
+| landing-system | ✓ | — | — |
 
 ---
 

@@ -299,7 +299,7 @@ constants:
     added: 2026-12-15
     revised: ""
   - name: return_zone_radius
-    status: active
+    status: deprecated  # 2026-12-15: otomatik dönüş bölgesi kaldırıldı, yerine landing-system.md (piste gerçek iniş)
     source: design/gdd/game-flow.md
     referenced_by:
       - design/gdd/game-flow.md
@@ -307,9 +307,9 @@ constants:
     value: 900
     unit: m
     added: 2026-12-15
-    revised: ""
+    revised: "2026-12-15"
   - name: return_zone_max_alt
-    status: active
+    status: deprecated  # 2026-12-15: otomatik dönüş bölgesi kaldırıldı, yerine landing-system.md (piste gerçek iniş)
     source: design/gdd/game-flow.md
     referenced_by:
       - design/gdd/game-flow.md
@@ -317,7 +317,7 @@ constants:
     value: 300
     unit: m
     added: 2026-12-15
-    revised: ""
+    revised: "2026-12-15"
   - name: cloud_top
     status: active
     source: design/gdd/mission-system.md
@@ -368,6 +368,58 @@ constants:
       - design/gdd/laptop-terminal.md
     value: 4
     unit: x
+    added: 2026-12-15
+    revised: ""
+  - name: touchdown_vs_good
+    status: active
+    source: design/gdd/landing-system.md
+    referenced_by:
+      - design/gdd/landing-system.md
+      - design/gdd/aircraft-flight-model.md
+      - design/gdd/game-flow.md
+    value: -2.0
+    unit: m/s
+    added: 2026-12-15
+    revised: ""
+  - name: touchdown_vs_crash
+    status: active
+    source: design/gdd/landing-system.md
+    referenced_by:
+      - design/gdd/landing-system.md
+      - design/gdd/aircraft-flight-model.md
+      - design/gdd/game-flow.md
+    value: -4.0
+    unit: m/s
+    added: 2026-12-15
+    revised: ""
+  - name: glide_slope
+    status: active
+    source: design/gdd/landing-system.md
+    referenced_by:
+      - design/gdd/landing-system.md
+      - design/gdd/hangar-and-base-layout.md
+    value: 3
+    unit: deg
+    added: 2026-12-15
+    revised: ""
+  - name: runway_aim_09_x
+    status: active
+    source: design/gdd/landing-system.md
+    referenced_by:
+      - design/gdd/landing-system.md
+      - design/gdd/mission-system.md
+    value: 0
+    unit: m
+    added: 2026-12-15
+    revised: ""
+  - name: runway_aim_27_x
+    status: active
+    source: design/gdd/landing-system.md
+    referenced_by:
+      - design/gdd/landing-system.md
+      - design/gdd/mission-system.md
+    value: 1000
+    unit: m
     added: 2026-12-15
     revised: ""
 

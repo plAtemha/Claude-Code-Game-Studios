@@ -41,6 +41,10 @@ mevcut `plane.gd` bu formüllere göre parametrelenir. Önerilen veri dosyası:
 | Gaz kolu hızı `throttle_input_rate` | 0.5 | 0.35 | 0.6 | /s |
 | Motor tepki süresi `spool_time` | 0.4 | 1.2 | 0.8 | s |
 | Servis tavanı `ceiling` | 4 000 | 7 500 | 15 000 | m |
+| Önerilen yaklaşma hızı (1.2 × stall) | 34 | 46 | 72 | m/s |
+| Azami teker teması hızı (1.35 × kalkış) | 43 | 61 | 101 | m/s |
+| Fren ivmesi `brake_decel` | 3.0 | 2.5 | 4.5 | m/s² |
+| Burun tekerleği `steer_rate` | 25 | 12 | 15 | °/s |
 | İniş takımı yüksekliği `gear_height` (kök → zemin) | 1.0 | 2.2 | 1.6 | m |
 | Kanat açıklığı / boy | 10 / 8 | 26 / 22 | 10 / 16 | m |
 | Kalkış mesafesi (tam gaz, hesaplanan) | ~160 | ~530 | ~390 | m |
@@ -108,13 +112,13 @@ göre ayarlanır (Tuning Knobs).
 - Kokpitteki gaz kolu `throttle_lever`'a göre, HUD gaz göstergesi `throttle_engine`'e göre hareket eder.
 - Uçağa binişte: kol 0, motor 0, uçak hareketsiz.
 
-### Yerde (kalkış)
+### Yerde (kalkış; iniş sonrası için `landing-system.md`)
 
 - Uçak `RWY_START`'ta tekerlekler yerde başlar (`y = ground + gear_height`).
 - Yerdeyken: yatış girdisi yok sayılır; yunuslama girdisi hız `takeoff_speed`'in altındayken yok sayılır.
 - Yuvarlanma direnci: 0.3 m/s² (her zaman, yerdeyken).
 - Hız ≥ `takeoff_speed` ve W basılıysa burun kalkar (en fazla 12° yerdeyken); burun ≥ 3° ve hız ≥ `takeoff_speed` olunca uçak havalanır.
-- Pistte yerdeyken yön: pist yönünde sabit (sapma yok; arcade).
+- Pistte yerdeyken yön: A/D burun tekerleğini çevirir, fren Space (`landing-system.md` yer modu: `steer_rate`, `brake_decel`).
 
 ### Havada
 
@@ -129,8 +133,8 @@ Her fizik karesinde `clearance = y - (terrain.get_height(x, z) + gear_height)`.
 
 | Durum | Sonuç |
 |---|---|
-| Pist dikdörtgeni içinde ve dikey hız ≥ −4 m/s ve |yatış| ≤ 15° ve −5° ≤ burun ≤ 15° | **Yere temas (iniş/yuvarlanma)**: uçak piste oturur, yerde kuralları geçerli |
-| Diğer her durum (arazi, ağaç, ev, sert iniş) | **Çarpma** |
+| Pist dikdörtgeni içinde | **Teker teması değerlendirmesi** (`landing-system.md`): İYİ / SERT iniş ya da ÇARPMA |
+| Pist dışında (arazi, ağaç, ev, çim) | **Çarpma** |
 
 Çarpma: hız 0, itki 0, girdiler kapalı, egzoz izi durur (mevcut izler sönmeye
 devam eder), uçak çarptığı yerde kalır ("yere çarpınca uçak durur"). HUD
@@ -166,6 +170,7 @@ onlara temas da çarpmadır.
     "ceiling": 4000, "gear_height": 1.0,
     "eye": [0, 1.55, -0.6], "board_point": [1.6, 0, -0.5],
     "trail": {"emitters": [[0, -0.3, -2.0]], "interval": 0.05, "life": 3.5, "w0": 0.5, "w1": 1.5, "alpha": 0.7},
+    "brake_decel": 3.0, "steer_rate": 25,
     "mfd_range_km": 6, "home_slot": "PARK_A"
   },
   "katir": {
@@ -177,6 +182,7 @@ onlara temas da çarpmadır.
     "ceiling": 7500, "gear_height": 2.2,
     "eye": [-0.6, 3.1, -8.5], "board_point": [2.6, 0, -7.5],
     "trail": {"emitters": [[-4.5, 0.6, -2.5], [4.5, 0.6, -2.5]], "interval": 0.05, "life": 5.0, "w0": 0.8, "w1": 2.5, "alpha": 0.7},
+    "brake_decel": 2.5, "steer_rate": 12,
     "mfd_range_km": 10, "home_slot": "PARK_C"
   },
   "dogan": {
@@ -188,6 +194,7 @@ onlara temas da çarpmadır.
     "ceiling": 15000, "gear_height": 1.6,
     "eye": [0, 2.4, -4.8], "board_point": [1.5, 0, -4.5],
     "trail": {"emitters": [[0, 0.3, 7.6]], "interval": 0.04, "life": 6.0, "w0": 0.9, "w1": 3.0, "alpha": 0.8},
+    "brake_decel": 4.5, "steer_rate": 15,
     "mfd_range_km": 20, "home_slot": "PARK_B"
   }
 }
@@ -230,6 +237,7 @@ Değişkenler: `v` hava hızı (m/s), `g` = 9.81, `θ` burun açısı (ufkun üs
 ## Dependencies
 
 - `mission-system.md`: uçak konumu/hızı ile tamamlanma, çarpma ile başarısızlık; görev → uçak id.
+- `landing-system.md`: teker teması değerlendirmesi, fren, yerde yönlendirme, pas geçme.
 - `game-flow.md`: uçağın `RWY_START`'a konması, biniş/iniş, kokpit kamerası, çarpma sonrası hangara dönüş.
 - `on-foot-controller.md`: biniş noktası, uçaktan inme.
 - `hangar-and-base-layout.md`: `RWY_START`, park yerleri, pist dikdörtgeni.
@@ -259,7 +267,7 @@ Değişkenler: `v` hava hızı (m/s), `g` = 9.81, `θ` burun açısı (ufkun üs
 - [ ] 60° yatışta sabit hızda 360° dönüş süresi: Serçe ~22 s, Katır ~31 s, Doğan ~81 s (`T = 2πr / v`, ±%15).
 - [ ] Q/E basılı tutulunca kokpitteki gaz kolu hemen, HUD gaz göstergesi `spool_time` gecikmesiyle hareket eder.
 - [ ] Stall hızının altında burun kendiliğinden düşer ve uçak irtifa kaybeder.
-- [ ] Pistte 2 m/s alçalmayla temas iniş sayılır; arazide herhangi bir temas çarpmadır ve uçak durur.
+- [ ] Pistte 1.8 m/s alçalmayla temas `İYİ İNİŞ` sayılır (`landing-system.md`); arazide herhangi bir temas çarpmadır ve uçak durur.
 - [ ] Egzoz izi beyaz, ömrü sonunda tamamen kaybolur; gaz 0'dayken yeni iz oluşmaz.
 - [ ] Unit test (`tests/unit/flight/`): formül 2, 4, 5, 7, 9 sabit girdilerle beklenen değerleri verir.
 - [ ] Ekran görüntüleri: üç uçağın pistte dış görünümü ve üç kokpit (`production/qa/evidence/aircraft-*.png`).

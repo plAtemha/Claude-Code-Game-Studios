@@ -63,6 +63,8 @@ design/gdd/systems-index.md -->
 > 3. Hangardan piste yürüme ve uçağa binme.
 > 4. Görev dönüş akışı ve görev listesinin laptopta güncellenmesi.
 > 5. Çok oyunculu mod (tek kişilik tamamlandıktan sonra).
+>
+> Ek (2026-12-15): piste gerçek inişyapıcaz
 
 **Pitch:** Küçük bir hava taşımacılık şirketinin çaylak pilotu olarak hangarda laptoptan görev alır, pistteki uçağına yürür, piksel piksel bir dünyanın üstünde, bulutların içinden geçerek hedefe uçarsın.
 
@@ -85,7 +87,7 @@ design/gdd/systems-index.md -->
 Oyuncu hangarda, sırtı kapıya dönük, karşısındaki masada ekranı parlayan ve LED'i yanıp sönen laptopu görür. Ekranın altında "WASD yürü · Fare bak" ipucu 6 saniye kalır. Masaya yürüyüp laptopa bakınca "[Sol tık / E] Laptopu kullan" belirir. Tıklayınca kamera ekrana yaklaşır; patronun "Hoş geldin çaylak" mesajı açık gelir. Görevler sekmesinde tek açık görev Köy Teslimatı'dır; "Görevi kabul et" denince uçağın pistte hazır olduğu mesajı düşer. Oyuncu dönünce açık hangar kapısından pistteki turuncu-beyaz Serçe'yi ve yanıp sönen beaconını görür. Kanca, kapıdan çıkıp uçağa doğru yürüdüğü bu ilk 50-60. saniyedir.
 
 ## Challenge
-İlk zorluk 1.-3. dakikada kalkışta gelir: gazı tam açmadan burnu kaldırmak uçağı kalkış hızına ulaşmadan pist sonuna götürür ve çarpma görevi düşürür. Kayıp sadece görevin tekrarlanmasıdır (hangara dönülür, mesaj alınır). Görev 2 bulutların üstünde (1900-2600 m) dar bir irtifa bandı ve hızlı, hassas bir jet ister; görev 3 vadide alçak (60-250 m) ve yavaş (≤75 m/s) bir geçiş ister, ağır nakliye uçağıyla tepelere çarpmadan.
+İlk zorluk 1.-3. dakikada kalkışta gelir: gazı tam açmadan burnu kaldırmak uçağı kalkış hızına ulaşmadan pist sonuna götürür ve çarpma görevi düşürür. Dönüşte ikinci zorluk iniştir: Katır ve Doğan'da 3° süzülüşte dikey hız sert iniş sınırına yakın olduğundan temastan önce burun kaldırılmalıdır (flare). Kayıp sadece görevin tekrarlanmasıdır (hangara dönülür, mesaj alınır). Görev 2 bulutların üstünde (1900-2600 m) dar bir irtifa bandı ve hızlı, hassas bir jet ister; görev 3 vadide alçak (60-250 m) ve yavaş (≤75 m/s) bir geçiş ister, ağır nakliye uçağıyla tepelere çarpmadan.
 
 ## Core loop
 - Hangarda laptoptan yeni mesajı oku, görevi kabul et.
@@ -101,7 +103,7 @@ Oyuncu hangarda, sırtı kapıya dönük, karşısındaki masada ekranı parlaya
 - [ ] Laptop ekranı: Mesajlar ve Görevler sekmeleri, görev kabulü (`laptop-terminal.md`, `design/narrative/laptop-messages.md`)
 - [ ] Hangardan piste yürüme, seçili uçağı işaretleme, uçağa binme (`on-foot-controller.md`, `game-flow.md`)
 - [ ] Görev sistemi: 3 görev, hedef silindiri, kilit açma, kayıt (`mission-system.md`)
-- [ ] Görev dönüş akışı: üs bölgesine dönüş, hangara geçiş, laptopta güncelleme (`game-flow.md`)
+- [ ] Görev dönüş akışı: üsse dönüş, piste gerçek iniş, hangara geçiş, laptopta güncelleme (`landing-system.md`, `game-flow.md`)
 - [ ] Üç uçak için ayrı uçuş değerleri (`aircraft-flight-model.md`)
 - [x] Uçuş, 3B kokpit, HUD, MFD, arazi, piksel pipeline (kullanıcının bilgisayarındaki uc3d projesinde mevcut)
 
@@ -110,6 +112,7 @@ Oyuncu hangarda, sırtı kapıya dönük, karşısındaki masada ekranı parlaya
 - laptop mesaj ve görev ekranı · in the slice
 - hangardan piste yürüme ve uçağa binme · in the slice
 - görev dönüş akışı ve görev listesinin güncellenmesi · in the slice
+- piste gerçek iniş · in the slice
 - üç uçak tipi (hız, dönüş, kütle) · in the slice
 - motor egzoz izi · in the slice
 - çok oyunculu mod · later
@@ -118,6 +121,7 @@ Oyuncu hangarda, sırtı kapıya dönük, karşısındaki masada ekranı parlaya
 -
 
 ## Avoid
+- Otomatik iniş yok: piste gerçek iniş yapılır *(you said: "piste gerçek iniş yapıcaz")*.
 - Para ve uçak ilerlemesi yok, sadece görevler var *(you said)*.
 - Eski "uçmalı" klasörü kullanılmıyor *(you said)*.
 - HUD başla birlikte kaymaz, ekrana sabittir *(you said)*.
@@ -125,14 +129,13 @@ Oyuncu hangarda, sırtı kapıya dönük, karşısındaki masada ekranı parlaya
 ## Out of scope
 - Çok oyunculu mod: tek kişilik tamamlandıktan sonra (Sonraki adımlar 5).
 - Para, mağaza, uçak satın alma/yükseltme.
-- Gerçekçi iniş fiziği: üsse dönüşte iniş, üs bölgesine girince otomatik geçişle yapılır (`game-flow.md`, açık soru olarak işaretli).
 - Silah ve muharebe (savaş uçağı silahsız keşif için kullanılır).
 
 ## Build order
 1. Hangar sahnesi + yürüme + laptopa tıklama (en riskli: iki kamera modu ve aynı piksel pipeline).
 2. Laptop mesaj/görev ekranı ve görev kabulü.
 3. Piste yürüme, seçili uçağın işaretlenmesi, uçağa binme geçişi.
-4. Görev hedef silindiri, tamamlanma, üsse dönüş ve laptop güncellemesi.
+4. Görev hedef silindiri, tamamlanma, üsse dönüş, piste iniş ve laptop güncellemesi.
 5. Üç uçağın değerlerini veri dosyasına taşıyıp ayarlama.
 6. Çok oyunculu (sonra).
 

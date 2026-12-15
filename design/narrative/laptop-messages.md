@@ -33,6 +33,7 @@ en fazla 24 karakter. `{...}` yer tutucuları görev/uçak verisinden doldurulur
 | `msg_m3_done` | Patron | 4 | Kurtarma ilk tamamlanış | hayır |
 | `msg_finale` | GÖREV-SİS | 4 | aynı | hayır |
 | `msg_crash_{mission_id}` | Patron | aynı | o görevde ilk çarpma (OUTBOUND) | hayır |
+| `msg_hard_landing` | Patron | aynı | ilk SERT iniş (oyun boyunca bir kez), hangara dönüşte | hayır |
 | `msg_abort` | GÖREV-SİS | aynı | görev iptali (her seferinde, eskisinin yerine) | hayır |
 | `msg_replay_done` | GÖREV-SİS | aynı | tamamlanmış görevin tekrar uçuşu bitince (her seferinde, eskisinin yerine) | hayır |
 
@@ -191,6 +192,18 @@ bekliyor. Tekrar yükledik.
 — Necdet
 ```
 
+### `msg_hard_landing` — Patron
+**Konu:** O iniş
+
+```
+Selma lastikleri değiştirirken bir şey söylemedi
+ama kahvesini yarım bıraktı. Piste uçak indirmek
+yere uçak bırakmak değildir. Gazı kıs, burnu
+tut, piste "otur". Bir dahaki sefere.
+
+— Necdet
+```
+
 ### `msg_abort` — GÖREV-SİS
 **Konu:** GÖREV İPTAL
 
@@ -211,6 +224,6 @@ KAYIT GÜNCELLENDİ.
 
 Her kayıt: `id`, `sender` (`patron` | `gorev_sis`), `day`, `subject`, `body`,
 `trigger` (`new_game` | `accept:<mission_id>` | `complete:<mission_id>` |
-`crash:<mission_id>` | `abort` | `replay_done`), `auto_read` (bool),
+`crash:<mission_id>` | `hard_landing` | `abort` | `replay_done`), `auto_read` (bool),
 `replace_previous` (bool; `msg_abort` ve `msg_replay_done` için true).
 Metinler yukarıdaki bloklardan aynen alınır.
