@@ -54,7 +54,7 @@
 #   in any other shape is reported as unsupported layout, with its number.
 
 version: 1
-last_updated: ""
+last_updated: "2026-12-15"
 
 # ─── ENTITIES ────────────────────────────────────────────────────────────────
 # Named game-world objects: enemies, NPCs, characters, factions, bosses.
@@ -65,7 +65,124 @@ last_updated: ""
 # Attribute fields: any key stats that could appear in another GDD
 #   (health, damage, drops, faction, etc.)
 
-entities: []
+entities:
+  - name: serce
+    status: active
+    source: design/gdd/aircraft-flight-model.md
+    referenced_by:
+      - design/gdd/aircraft-flight-model.md
+      - design/gdd/mission-system.md
+      - design/gdd/game-flow.md
+      - design/narrative/laptop-messages.md
+    category: aircraft
+    mass_kg: 1100
+    max_thrust_n: 4000
+    max_speed_ms: 75
+    stall_speed_ms: 28
+    takeoff_speed_ms: 32
+    pitch_rate_dps: 45
+    roll_rate_dps: 90
+    max_g: 4.4
+    ceiling_m: 4000
+    added: 2026-12-15
+    revised: ""
+  - name: katir
+    status: active
+    source: design/gdd/aircraft-flight-model.md
+    referenced_by:
+      - design/gdd/aircraft-flight-model.md
+      - design/gdd/mission-system.md
+      - design/gdd/game-flow.md
+      - design/narrative/laptop-messages.md
+    category: aircraft
+    mass_kg: 12000
+    max_thrust_n: 27000
+    max_speed_ms: 110
+    stall_speed_ms: 38
+    takeoff_speed_ms: 45
+    pitch_rate_dps: 20
+    roll_rate_dps: 35
+    max_g: 2.5
+    ceiling_m: 7500
+    added: 2026-12-15
+    revised: ""
+  - name: dogan
+    status: active
+    source: design/gdd/aircraft-flight-model.md
+    referenced_by:
+      - design/gdd/aircraft-flight-model.md
+      - design/gdd/mission-system.md
+      - design/gdd/game-flow.md
+      - design/narrative/laptop-messages.md
+    category: aircraft
+    mass_kg: 9000
+    max_thrust_n: 67500
+    max_speed_ms: 280
+    stall_speed_ms: 60
+    takeoff_speed_ms: 75
+    pitch_rate_dps: 70
+    roll_rate_dps: 200
+    max_g: 7.5
+    ceiling_m: 15000
+    added: 2026-12-15
+    revised: ""
+  - name: koy_teslimati
+    status: active
+    source: design/gdd/mission-system.md
+    referenced_by:
+      - design/gdd/mission-system.md
+      - design/gdd/laptop-terminal.md
+      - design/gdd/aircraft-flight-model.md
+      - design/narrative/laptop-messages.md
+    category: mission
+    aircraft: serce
+    target_x: 3200
+    target_z: -2400
+    target_alt_m: 150
+    alt_min_m: 80
+    alt_max_m: 300
+    radius_m: 250
+    max_speed_ms: null
+    added: 2026-12-15
+    revised: ""
+  - name: kesif_ucusu
+    status: active
+    source: design/gdd/mission-system.md
+    referenced_by:
+      - design/gdd/mission-system.md
+      - design/gdd/laptop-terminal.md
+      - design/gdd/aircraft-flight-model.md
+      - design/narrative/laptop-messages.md
+    category: mission
+    aircraft: dogan
+    target_x: -5000
+    target_z: -8000
+    target_alt_m: 2200
+    alt_min_m: 1900
+    alt_max_m: 2600
+    radius_m: 400
+    max_speed_ms: null
+    added: 2026-12-15
+    revised: ""
+  - name: kurtarma
+    status: active
+    source: design/gdd/mission-system.md
+    referenced_by:
+      - design/gdd/mission-system.md
+      - design/gdd/laptop-terminal.md
+      - design/gdd/aircraft-flight-model.md
+      - design/narrative/laptop-messages.md
+    category: mission
+    aircraft: katir
+    target_x: 6500
+    target_z: 4800
+    target_alt_m: 120
+    alt_min_m: 60
+    alt_max_m: 250
+    radius_m: 200
+    max_speed_ms: 75
+    added: 2026-12-15
+    revised: ""
 
 # Example (remove when first real entry is added):
 #
@@ -156,7 +273,103 @@ formulas: []
 #
 # Required fields: name, status, source, referenced_by, value, unit, added
 
-constants: []
+constants:
+  - name: base_ref_x
+    status: active
+    source: design/gdd/hangar-and-base-layout.md
+    referenced_by:
+      - design/gdd/hangar-and-base-layout.md
+      - design/gdd/mission-system.md
+      - design/gdd/game-flow.md
+      - design/gdd/laptop-terminal.md
+    value: 500
+    unit: m
+    added: 2026-12-15
+    revised: ""
+  - name: base_ref_z
+    status: active
+    source: design/gdd/hangar-and-base-layout.md
+    referenced_by:
+      - design/gdd/hangar-and-base-layout.md
+      - design/gdd/mission-system.md
+      - design/gdd/game-flow.md
+      - design/gdd/laptop-terminal.md
+    value: -70
+    unit: m
+    added: 2026-12-15
+    revised: ""
+  - name: return_zone_radius
+    status: active
+    source: design/gdd/game-flow.md
+    referenced_by:
+      - design/gdd/game-flow.md
+      - design/gdd/mission-system.md
+    value: 900
+    unit: m
+    added: 2026-12-15
+    revised: ""
+  - name: return_zone_max_alt
+    status: active
+    source: design/gdd/game-flow.md
+    referenced_by:
+      - design/gdd/game-flow.md
+      - design/gdd/mission-system.md
+    value: 300
+    unit: m
+    added: 2026-12-15
+    revised: ""
+  - name: cloud_top
+    status: active
+    source: design/gdd/mission-system.md
+    referenced_by:
+      - design/gdd/mission-system.md
+      - design/narrative/laptop-messages.md
+    value: 1600
+    unit: m
+    added: 2026-12-15
+    revised: ""
+  - name: mouse_sens
+    status: active
+    source: design/gdd/on-foot-controller.md
+    referenced_by:
+      - design/gdd/on-foot-controller.md
+      - design/gdd/mission-system.md
+    value: 0.0022
+    unit: rad_per_px
+    added: 2026-12-15
+    revised: ""
+  - name: low_res_width
+    status: active
+    source: design/game-brief.md
+    referenced_by:
+      - design/game-brief.md
+      - design/gdd/laptop-terminal.md
+      - design/gdd/on-foot-controller.md
+    value: 480
+    unit: px
+    added: 2026-12-15
+    revised: ""
+  - name: low_res_height
+    status: active
+    source: design/game-brief.md
+    referenced_by:
+      - design/game-brief.md
+      - design/gdd/laptop-terminal.md
+      - design/gdd/on-foot-controller.md
+    value: 270
+    unit: px
+    added: 2026-12-15
+    revised: ""
+  - name: pixel_scale
+    status: active
+    source: design/game-brief.md
+    referenced_by:
+      - design/game-brief.md
+      - design/gdd/laptop-terminal.md
+    value: 4
+    unit: x
+    added: 2026-12-15
+    revised: ""
 
 # Example:
 #
