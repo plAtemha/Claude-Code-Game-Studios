@@ -1,0 +1,31 @@
+; Engine configuration file.
+; F-16C Block 50 kokpit simülasyonu — Godot 4.8, GL Compatibility.
+
+config_version=5
+
+[application]
+
+config/name="F-16C Kokpit"
+config/description="Detaylı, etkileşimli 3D piksel-art F-16C Block 50 kokpit ve uçuş sahnesi."
+run/main_scene="res://src/f16/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="disabled"
+
+[physics]
+
+common/physics_ticks_per_second=120
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+textures/default_filters/use_nearest_mipmap_filter=true
+anti_aliasing/quality/msaa_3d=0
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
